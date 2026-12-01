@@ -1,0 +1,276 @@
+<title>Аудит сайта Bellagio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each problem is a two-part row — finding on the left, screenshot evidence on the right, stacked on phones */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #16191f;
+  --muted: #5b6270;
+  --line: #dfe2e8;
+  --accent: #1f5c8b;
+  --bad: #b3261e;
+  --bad-soft: #fbeceb;
+  --good: #1d6b46;
+  --good-soft: #e6f3ec;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151a; --surface: #1a1e25; --fg: #e8eaee; --muted: #9aa2b1; --line: #2c323c;
+    --accent: #7db4e0; --bad: #f2a49d; --bad-soft: #3a2222; --good: #8fd3ad; --good-soft: #1d3328;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151a; --surface: #1a1e25; --fg: #e8eaee; --muted: #9aa2b1; --line: #2c323c;
+  --accent: #7db4e0; --bad: #f2a49d; --bad-soft: #3a2222; --good: #8fd3ad; --good-soft: #1d3328;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: grid; gap: 48px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 14px; }
+.lede { max-width: 65ch; color: var(--muted); font-size: 1.05rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.92rem; color: var(--muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fact { background: var(--surface); padding: 18px; display: grid; gap: 4px; }
+.fact .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--bad); font-variant-numeric: tabular-nums; }
+.fact .lbl { font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.section-head { display: grid; gap: 6px; }
+.problems { display: grid; gap: 20px; }
+.problem {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; padding: 24px;
+}
+.problem.no-shot { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .problem { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
+.finding { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ptitle { display: flex; gap: 12px; align-items: baseline; }
+.pnum { font-family: var(--font-mono); font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.row { display: grid; gap: 4px; padding: 10px 12px; border-radius: 8px; }
+.row .tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.row.was { background: var(--bad-soft); }
+.row.was .tag { color: var(--bad); }
+.row.will { background: var(--good-soft); }
+.row.will .tag { color: var(--good); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--bg); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.who { font-size: 0.84rem; color: var(--muted); }
+
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+figure img { display: block; width: 100%; max-height: 420px; object-fit: contain; object-position: top center; }
+figcaption { font-size: 0.84rem; color: var(--muted); }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 440px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); }
+.low { color: var(--bad); font-weight: 600; }
+
+.notes { display: grid; gap: 12px; max-width: 75ch; }
+.notes ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+footer { font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 6px; max-width: 75ch; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Учебный концепт-редизайн · день 1</span>
+    <h1>Аудит сайта Bellagio</h1>
+    <p class="lede">Ресторан с банкетными залами у Медеу работает с 2003 года, а его сайт <a href="https://bellagio.kz" target="_blank" rel="noopener">bellagio.kz</a> почти не менялся с 2014-го. Ниже — 10 проблем, из-за которых гостю сложно узнать цены и забронировать стол, и что с каждой сделает новый сайт.</p>
+    <div class="meta">
+      <span>Проверено: <b>1 декабря 2026</b></span>
+      <span>Устройства: <b>Safari на Mac, iPhone</b></span>
+      <span>Инструменты: <b>PageSpeed Insights, код страниц</b></span>
+    </div>
+  </header>
+
+  <section class="facts" aria-label="Главные цифры">
+    <div class="fact"><span class="num">71</span><span class="lbl">из 100 — скорость на телефоне по PageSpeed</span></div>
+    <div class="fact"><span class="num">6,0 с</span><span class="lbl">до появления главной картинки на телефоне</span></div>
+    <div class="fact"><span class="num">0</span><span class="lbl">форм бронирования на всём сайте</span></div>
+    <div class="fact"><span class="num">0</span><span class="lbl">кнопок «позвонить» или «WhatsApp»</span></div>
+  </section>
+
+  <section class="problems" aria-labelledby="h-problems">
+    <div class="section-head">
+      <h2 id="h-problems">10 проблем: было → станет</h2>
+      <p class="who">Нажмите на скриншот, чтобы открыть его целиком.</p>
+    </div>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">01</span><h3>Нет мобильной версии</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>На iPhone открывается уменьшенная компьютерная страница: мелкий текст, меню в одну строку, кнопки не попасть пальцем. В коде нет <code>meta viewport</code>, страница шириной около 980 px.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Вёрстка под телефон: крупный текст, меню-«бургер», кнопки под палец.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-07-iphone-home.webp" target="_blank" rel="noopener"><img src="shots/d-07-iphone-home.webp" alt="Главная bellagio.kz на iPhone: вся страница сжата, текст очень мелкий" loading="lazy"></a>
+        <figcaption>Главная на iPhone целиком.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">02</span><h3>Меню — скан картинкой</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>«Меню кухни» — две JPG-картинки без единого слова текста, одна весит 488 КБ. Блюдо не посмотреть, по названию не найти, на телефоне не прочитать без увеличения.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Меню текстом по разделам, с ценами и фото блюд.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-05-menu-scan.webp" target="_blank" rel="noopener"><img src="shots/d-05-menu-scan.webp" alt="Страница меню: отсканированный лист с блюдами и ценами" loading="lazy"></a>
+        <figcaption>Страница «Меню кухни» в Safari.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">03</span><h3>Нельзя забронировать стол онлайн</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>На сайте нет ни одной формы, слов «бронь» и «заказ стола» тоже нет. Чтобы прийти на ужин или банкет, нужно звонить.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Кнопка «Забронировать» на первом экране и форма заявки (в концепте — демо, заявка приходит в Telegram).</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-07-iphone-home.webp" target="_blank" rel="noopener"><img src="shots/d-07-iphone-home.webp" alt="Главная на iPhone: нигде нет кнопки бронирования" loading="lazy"></a>
+        <figcaption>На всей главной нет кнопки брони.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">04</span><h3>Нельзя позвонить или написать в WhatsApp нажатием</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>Номер в шапке вставлен картинкой (<code>phone2.png</code>), в контактах — обычный текст. Ссылок <code>tel:</code> на сайте 0, WhatsApp нет.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Кнопки «Позвонить» и «WhatsApp», на телефоне всегда под рукой.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-02-home-phone-image.webp" target="_blank" rel="noopener"><img src="shots/d-02-home-phone-image.webp" alt="Шапка сайта: номер телефона выделяется как картинка" loading="lazy"></a>
+        <figcaption>Номер в шапке выделяется целиком, как картинка.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">05</span><h3>Нет часов работы и карты</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>В контактах только адрес, телефоны и e-mail. Часов работы нет ни на одной странице, карты нет. Для ресторана в горах у Медеу непонятно, когда он открыт и как доехать.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Часы работы, карта, как доехать, парковка.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-04-contacts.webp" target="_blank" rel="noopener"><img src="shots/d-04-contacts.webp" alt="Страница контактов: адрес, телефоны, e-mail, без карты и часов" loading="lazy"></a>
+        <figcaption>Страница «Контакты».</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">06</span><h3>Посторонний музыкальный плеер на каждой странице</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>Внизу каждой страницы висит полоса «SCM Music Player — Pincel Campesino». Это сторонний скрипт <code>scmplayer.net</code>: он закрывает низ сайта и к ресторану отношения не имеет.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Никаких плееров; низ экрана на телефоне занимает кнопка брони.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-01-home-en-player.webp" target="_blank" rel="noopener"><img src="shots/d-01-home-en-player.webp" alt="Главная: внизу экрана полоса музыкального плеера" loading="lazy"></a>
+        <figcaption>Полоса плеера — в самом низу скриншота.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">07</span><h3>Фото в галерее закрыты логотипом</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>На каждом фото по центру крупная плашка «Restaurant &amp; Club Bellagio». Зал, который гость хочет увидеть перед банкетом, толком не разглядеть.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Чистые фото залов, блюд и террасы, которые удобно листать на телефоне.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-06-gallery-logo.webp" target="_blank" rel="noopener"><img src="shots/d-06-gallery-logo.webp" alt="Фотогалерея: на каждом фото большой логотип по центру" loading="lazy"></a>
+        <figcaption>Страница «Фотогалерея».</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">08</span><h3>Устаревшее содержимое</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>«Работает с 2003 г. В течение десяти лет…» — текст написан около 2013 года. Значок «Лучший интерьер 2003 года», новости без дат, почти все фото из папок 2014 года.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Актуальные тексты и свежие фото из открытых источников, у каждого чужого фото записан источник.</p></div>
+      </div>
+      <figure>
+        <a href="shots/d-03-news.webp" target="_blank" rel="noopener"><img src="shots/d-03-news.webp" alt="Страница новостей: записи без дат, значок лучший интерьер 2003 года" loading="lazy"></a>
+        <figcaption>Страница «Новости»: ни одной даты.</figcaption>
+      </figure>
+    </article>
+
+    <article class="problem no-shot">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">09</span><h3>Нет отзывов гостей</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>Слова «отзыв» нет ни на одной странице сайта, хотя на картах отзывы о ресторане есть. Новому гостю не на что опереться.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Блок отзывов с указанием, откуда взят каждый.</p></div>
+      </div>
+    </article>
+
+    <article class="problem">
+      <div class="finding">
+        <div class="ptitle"><span class="pnum">10</span><h3>Медленно на телефоне и между страницами</h3></div>
+        <div class="row was"><span class="tag">Было</span><p>PageSpeed, телефон: 71 из 100, главная картинка появляется через 6,0 с, Speed Index 6,8 с. При переходе между страницами каждая грузится 1–1,5 с.</p></div>
+        <div class="row will"><span class="tag">Станет</span><p>Сжатые картинки и лёгкий код. Цель — обогнать старый сайт в PageSpeed на телефоне.</p></div>
+      </div>
+      <figure>
+        <a href="shots/09-pagespeed-mobile.jpg" target="_blank" rel="noopener"><img src="shots/09-pagespeed-mobile.jpg" alt="PageSpeed Insights, телефон: производительность 71, LCP 6,0 секунды" loading="lazy"></a>
+        <figcaption>PageSpeed Insights, вкладка Mobile.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section class="notes" aria-labelledby="h-speed">
+    <h2 id="h-speed">PageSpeed Insights старого сайта</h2>
+    <p>Замер 1 декабря 2026, 11:06. <a href="https://pagespeed.web.dev/analysis/https-bellagio-kz/x2ag7zyv5h5zc3d0p6zlbx?form_factor=mobile" target="_blank" rel="noopener">Открыть отчёт Google</a>. Эти цифры — точка отсчёта: в день 6 новый сайт замеряется так же.</p>
+  </section>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Показатель</th><th>Телефон</th><th>Компьютер</th></tr></thead>
+      <tbody>
+        <tr><td>Производительность</td><td class="n low">71</td><td class="n">90</td></tr>
+        <tr><td>Доступность</td><td class="n low">66</td><td class="n">83</td></tr>
+        <tr><td>Best Practices</td><td class="n">96</td><td class="n low">58</td></tr>
+        <tr><td>SEO</td><td class="n">77</td><td class="n">92</td></tr>
+        <tr><td>Первая отрисовка (FCP)</td><td class="n">1,6 с</td><td class="n">0,6 с</td></tr>
+        <tr><td>Главная картинка (LCP)</td><td class="n low">6,0 с</td><td class="n">0,7 с</td></tr>
+        <tr><td>Speed Index</td><td class="n low">6,8 с</td><td class="n">3,3 с</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="notes" aria-labelledby="h-extra">
+    <h2 id="h-extra">Ещё замечено</h2>
+    <ul>
+      <li>Английская версия сделана наполовину: в меню вперемешку «МЕНЮ OUR SERVICE CONTACT», в текстах ошибки («we has been able»).</li>
+      <li>«Услуги» — список из 14 пунктов через тире и строка «Средний чек на человека 20000-25000kzt», без вместимости залов и условий банкета.</li>
+      <li>Сайт работает на WordPress 4.9.8 (2018) и PHP 5.6 — без обновлений безопасности.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Скриншоты сделаны с публичного сайта bellagio.kz для учебного разбора. Это не официальный материал ресторана, с владельцем никто не связывался.</p>
+  </footer>
+</div>
