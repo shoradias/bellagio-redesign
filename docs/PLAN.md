@@ -43,7 +43,7 @@
 - [ ] Разобрать 5 сильных сайтов в этой нише → `docs/competitors.md`
 - [ ] Структура нового сайта (страницы и блоки) → `docs/structure.md`
 - [ ] Тексты нового сайта → `docs/content.md`
-- [ ] Репозиторий на GitHub, первый коммит и push
+- [x] Репозиторий на GitHub, первый коммит и push — https://github.com/shoradias/bellagio-redesign (1 дек). Коммиты от `shoradias <shoradias@users.noreply.github.com>`; токен `bellagio-push` (fine-grained, только этот репозиторий, Contents: Read and write, 30 дней) лежит в Связке ключей macOS — push работает без ввода. Вставка в скрытое поле Password в терминале приложения не работает: если токен понадобится заново, сохранять его через окно macOS (osascript), а не в терминал.
 - [ ] Отчёт: `reports/day-2.md`
 
 Доказательство: список материалов с источниками, ссылки на 5 сайтов, проект на GitHub.
