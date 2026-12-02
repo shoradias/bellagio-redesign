@@ -1,0 +1,20 @@
+// Контакты и общие данные. Источники — docs/SOURCES.md
+export const site = {
+  name: 'Restaurant & Club Bellagio',
+  phoneMain: '+7 (701) 958 88 49',
+  phoneMainHref: 'tel:+77019588849',
+  phoneCity: '+7 (727) 386 79 60',
+  phoneCityHref: 'tel:+77273867960',
+  whatsapp: '+7 (701) 958 88 24',
+  whatsappHref: 'https://wa.me/77019588824',
+  email: 'info@bellagio.kz',
+  instagram: '@bellagio_almaty',
+  instagramHref: 'https://www.instagram.com/bellagio_almaty/',
+  address: 'Алматы, ул. Керей-Жанибек хандар, 197 (бывшая ул. Горная), Медеуский район',
+  hours: 'уточняйте по телефону',
+  gis: 'https://2gis.kz/almaty/firm/9429940000789712',
+  gisReviews: 'https://2gis.kz/almaty/firm/9429940000789712/tab/reviews',
+  yandex: 'https://maps.yango.com/org/1219495486/',
+  yandexReviews: 'https://maps.yango.com/org/1219495486/reviews/',
+  sources: 'https://github.com/shoradias/bellagio-redesign/blob/main/docs/SOURCES.md',
+};

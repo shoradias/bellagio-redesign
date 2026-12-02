@@ -1,0 +1,13 @@
+# Netlify: как собирать сайт
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Запрет индексации на уровне сервера (дублирует meta noindex и robots.txt)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

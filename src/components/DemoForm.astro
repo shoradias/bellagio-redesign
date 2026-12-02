@@ -1,0 +1,44 @@
+---
+// Форма заявки. Пока демо: отправка в Telegram подключается в разделе 5.
+import { site } from '../data/site';
+interface Props { kind: 'table' | 'banquet'; id: string }
+const { kind, id } = Astro.props;
+---
+<form class="form" data-demo-form id={id}>
+  <div class="form__grid">
+    <label>Имя<input name="name" required autocomplete="name" /></label>
+    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7" /></label>
+    <label>Дата<input name="date" type="date" required /></label>
+    {kind === 'table' && <label>Время<input name="time" type="time" required /></label>}
+    <label>Количество гостей<input name="guests" type="number" min="1" max="200" required /></label>
+    {kind === 'banquet' && (
+      <label>Повод
+        <select name="occasion">
+          <option>Свадьба</option><option>День рождения</option><option>Корпоратив</option><option>Другое</option>
+        </select>
+      </label>
+    )}
+  </div>
+  <label>Комментарий (необязательно)
+    <textarea name="comment" rows="3" placeholder={kind === 'table' ? 'Например: терраса, детский стул, день рождения' : 'Пожелания по меню, залу, времени'}></textarea>
+  </label>
+  <p class="demo-note">
+    <strong>Демо-форма.</strong> Это учебный концепт: заявка придёт автору проекта в Telegram, а не в ресторан.
+    Чтобы забронировать по-настоящему, позвоните <a href={site.phoneMainHref}>{site.phoneMain}</a>
+    или напишите в <a href={site.whatsappHref}>WhatsApp</a>.
+  </p>
+  <button class="btn btn--primary" type="submit">Отправить заявку</button>
+  <p class="form__result" role="status" hidden></p>
+</form>
+
+<script>
+  // Пока отправка не подключена (раздел 5) — показываем честное сообщение.
+  document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const out = form.querySelector<HTMLElement>('.form__result')!;
+      out.hidden = false;
+      out.textContent = 'Демо: отправка заявок ещё не подключена. Для настоящей брони позвоните в ресторан.';
+    });
+  });
+</script>

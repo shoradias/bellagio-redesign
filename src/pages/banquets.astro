@@ -1,0 +1,82 @@
+---
+// Банкеты. Тексты — docs/content.md, раздел 3.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { photo } from '../data/photos';
+import { halls } from '../data/halls';
+
+const occasions = [
+  ['Свадьбы', 'Свадебный банкет и свадебная регистрация.'],
+  ['Дни рождения', 'Для взрослых и детей: детская комната с аниматором.'],
+  ['Корпоративы', 'Закрытые мероприятия и деловые встречи.'],
+  ['Фуршеты', 'Лёгкий формат для презентаций и встреч.'],
+];
+---
+<Base title="Банкеты и праздники — Bellagio (концепт)" active="banquets" description="Свадьбы, дни рождения, корпоративы в ресторане Bellagio у Медеу. До 120 гостей. Концепт-редизайн сайта.">
+  <section class="hero">
+    <Image src={photo('2014-02-03.jpg')} alt="VIP-терраса с банкетным столом" class="hero__img" widths={[640, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="container hero__content">
+      <h1>Банкеты и праздники в Bellagio</h1>
+      <p>Свадьба, юбилей или корпоратив — в залах с видом на горы. До 120 гостей.</p>
+      <div class="actions"><a href="#request" class="btn btn--light">Оставить заявку</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Поводы</h2>
+      <div class="facts">
+        {occasions.map(([t, d]) => <div class="fact"><div class="fact__big">{t}</div><div class="fact__small">{d}</div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Залы</h2>
+      <div class="cards">
+        {halls.map((h) => (
+          <article class="card">
+            <Image src={photo(h.photos[0])} alt={h.title} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 360px" />
+            <div class="card__body"><h3>{h.title}</h3><p>{h.text}</p></div>
+            {h.photos.length > 1 && (
+              <div class="card__thumbs">
+                {h.photos.slice(1).map((p) => <Image src={photo(p)} alt={`${h.title}, ещё фото`} widths={[200, 400]} sizes="120px" />)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="small">Банкетные залы вмещают до 120 гостей, VIP-залы — до 20. Точную рассадку для вашего числа гостей подберёт менеджер.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Что можно добавить к празднику</h2>
+        <ul class="list-check">
+          <li>Караоке: два зала с профессиональным оборудованием и беседка</li>
+          <li>Детская комната с аниматором</li>
+          <li>Торты и десерты на заказ</li>
+          <li>Сомелье и винная карта</li>
+          <li>Парковка и Wi-Fi</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bellagio у вас</h2>
+        <p>Организуем праздник на вашей площадке: домашние торжества, фуршеты, банкеты, мангал и барбекю. Привезём посуду, официантов и поваров.</p>
+        <h3>Стоимость</h3>
+        <p>Средний чек — 20–25 тыс. ₸ на гостя. Стоимость банкета зависит от меню и числа гостей: менеджер рассчитает её по вашей заявке.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="request">
+    <div class="container">
+      <h2>Заявка на банкет</h2>
+      <DemoForm kind="banquet" id="banquet-form" />
+    </div>
+  </section>
+</Base>

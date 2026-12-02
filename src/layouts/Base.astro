@@ -1,0 +1,89 @@
+---
+// Общий макет: плашка «концепт», шапка, подвал, нижняя панель на телефоне.
+// Всё это пишется один раз и появляется на каждой странице.
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title: string; description?: string; active?: string }
+const {
+  title,
+  description = 'Итальянская, европейская и восточная кухня, терраса у реки, банкеты до 120 гостей. Концепт-редизайн сайта.',
+  active = '',
+} = Astro.props;
+const nav = [
+  { href: '/', label: 'Главная', key: 'home' },
+  { href: '/menu/', label: 'Меню', key: 'menu' },
+  { href: '/banquets/', label: 'Банкеты', key: 'banquets' },
+  { href: '/contacts/', label: 'Контакты', key: 'contacts' },
+];
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Концепт: закрыт от поисковиков -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="concept-banner" role="note">
+      <strong>Концепт-редизайн. Не официальный сайт {site.name}.</strong>
+      <span> Учебный проект, данные — из открытых источников.</span>
+    </div>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a href="/" class="logo">Bellagio</a>
+        <nav class="nav" aria-label="Главное меню">
+          {nav.map((n) => (
+            <a href={n.href} class:list={['nav__link', { 'is-active': active === n.key }]}>{n.label}</a>
+          ))}
+        </nav>
+        <a href={site.phoneMainHref} class="header__phone">{site.phoneMain}</a>
+        <a href="/#booking" class="btn btn--primary header__cta">Забронировать стол</a>
+        <details class="burger">
+          <summary aria-label="Открыть меню">☰</summary>
+          <nav class="burger__panel" aria-label="Меню на телефоне">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href={site.phoneMainHref}>{site.phoneMain}</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <p class="footer__name">{site.name}</p>
+          <p>{site.address}, природный парк Медеу</p>
+          <p>Часы работы: {site.hours}</p>
+        </div>
+        <div>
+          <p><a href={site.phoneMainHref}>{site.phoneMain}</a> · <a href={site.phoneCityHref}>{site.phoneCity}</a></p>
+          <p>WhatsApp <a href={site.whatsappHref}>{site.whatsapp}</a></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a> · Instagram <a href={site.instagramHref}>{site.instagram}</a></p>
+        </div>
+      </div>
+      <div class="container footer__note">
+        <p>
+          <strong>Концепт-редизайн. Не официальный сайт {site.name}.</strong>
+          Сделан в учебных целях. Цены, меню и фото взяты с bellagio.kz и из открытых источников по состоянию на декабрь 2026 г.
+          Актуальную информацию уточняйте в ресторане. <a href={site.sources}>Список источников</a>.
+        </p>
+      </div>
+    </footer>
+
+    <nav class="bottom-bar" aria-label="Быстрые действия">
+      <a href={site.phoneMainHref}>📞 Позвонить</a>
+      <a href={site.whatsappHref}>💬 WhatsApp</a>
+      <a href="/#booking" class="bottom-bar__main">Забронировать</a>
+    </nav>
+  </body>
+</html>

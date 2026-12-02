@@ -1,0 +1,130 @@
+---
+// Главная. Тексты — docs/content.md, раздел 1.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { site } from '../data/site';
+import { photo } from '../data/photos';
+import { halls } from '../data/halls';
+
+const preview = [
+  ['Буррата с томатами на подушке из рукколы с багетом и соусом песто', '15 000 ₸'],
+  ['Стейк лосося с соусом ромеско и пак-чой', '16 000 ₸'],
+  ['Паста с камчатским крабом и соусом песто с пармезаном', '12 000 ₸'],
+  ['Антрекот из ягнёнка (шашлык)', '11 000 ₸'],
+  ['Лагман (гуйру, суйру, цомян)', '7 000 ₸'],
+  ['Наполеон', '6 000 ₸'],
+];
+const gallery = ['2014-02-0013.jpg', '2014-02-0002.jpg', '2014-02-0003.jpg', '2014-02-0007.jpg', '2014-02-00000009.jpg', '2014-02-bellagio_4.jpg', '2014-02-3a.jpg', '2014-02-0071.jpg', '2014-01-IMG_1055.jpg'];
+---
+<Base title="Bellagio — ресторан в горах у Медеу, Алматы (концепт)" active="home">
+  <section class="hero">
+    <Image src={photo('2014-02-0001.jpg')} alt="Терраса Bellagio с арочными окнами" class="hero__img" widths={[640, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="container hero__content">
+      <h1>Ресторан в горах у Медеу</h1>
+      <p>Итальянская, европейская и восточная кухня, терраса у горной реки и залы для праздников — в природном парке Медеу, вдали от городской суеты.</p>
+      <div class="actions">
+        <a href="#booking" class="btn btn--light">Забронировать стол</a>
+        <a href="/menu/" class="btn btn--outline-light">Посмотреть меню</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container facts">
+      <div class="fact"><div class="fact__icon">🏔</div><div class="fact__big">с 2003 года</div><div class="fact__small">в ущелье у Медеу</div></div>
+      <div class="fact"><div class="fact__icon">🍝</div><div class="fact__big">3 кухни</div><div class="fact__small">итальянская, европейская, восточная</div></div>
+      <div class="fact"><div class="fact__icon">🥂</div><div class="fact__big">до 120 гостей</div><div class="fact__small">банкеты · VIP-залы до 20</div></div>
+      <div class="fact"><div class="fact__icon">₸</div><div class="fact__big">20–25 тыс. ₸</div><div class="fact__small">средний чек на гостя</div></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="about">
+    <div class="container">
+      <h2>Bellagio — с 2003 года</h2>
+      <p class="lead">Ресторан стоит в Бутаковском ущелье, на территории природного парка Медеу. Горный воздух, шум реки, терраса среди деревьев — сюда приезжают, чтобы отдохнуть от города, не уезжая далеко.</p>
+      <p class="lead">На кухне — итальянская паста ручной работы, стейки, рыба и восточные блюда: лагман, манты, шашлык на углях. Сомелье поможет подобрать вино к ужину.</p>
+      <p class="lead">Интерьер Bellagio отмечен Союзом архитекторов Алматы — приз «Лучший интерьер 2003 года» в номинации «Интерьер общественных зданий».</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Из меню</h2>
+      <p class="lead">Полное меню — текстом и с ценами, без сканов и PDF.</p>
+      <ul class="dishes">
+        {preview.map(([name, price]) => <li><span>{name}</span><span class="price">{price}</span></li>)}
+      </ul>
+      <p class="small">Цены по меню с официального сайта, ноябрь 2026. Обслуживание 10%.</p>
+      <a href="/menu/" class="btn btn--ghost">Всё меню →</a>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Залы и террасы</h2>
+      <p class="lead">Для ужина вдвоём, семейного обеда или большого праздника.</p>
+      <div class="cards">
+        {halls.map((h) => (
+          <article class="card">
+            <Image src={photo(h.photos[0])} alt={h.title} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 360px" />
+            <div class="card__body"><h3>{h.title}</h3><p>{h.text}</p></div>
+          </article>
+        ))}
+      </div>
+      <p class="small">VIP-залы — до 20 гостей, банкеты — до 120. Вместимость конкретного зала уточняйте у менеджера.</p>
+      <a href="/banquets/" class="btn btn--ghost">Подробнее о банкетах →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Атмосфера</h2>
+      <div class="gallery">
+        {gallery.map((g) => <Image src={photo(g)} alt="Ресторан Bellagio" widths={[400, 800]} sizes="(max-width: 860px) 80vw, 360px" />)}
+      </div>
+      <p class="small">Фото: bellagio.kz</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Что говорят гости</h2>
+      <div class="ratings">
+        <a class="rating" href={site.gisReviews}><b>4,9</b>в 2GIS · 303 отзыва →</a>
+        <a class="rating" href={site.yandexReviews}><b>5,0</b>в Яндекс Картах · 163 отзыва →</a>
+      </div>
+      <p class="small">Рейтинги на декабрь 2026. Цитаты гостей добавим после дословной сверки с 2GIS.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Праздник у подножия гор</h2>
+      <p class="lead">Свадьбы и свадебная регистрация, дни рождения, корпоративы и закрытые вечера. Банкетные залы — до 120 гостей, VIP-залы — до 20. Караоке, детская комната с аниматором, торт на заказ.</p>
+      <a href="/banquets/#request" class="btn btn--primary">Оставить заявку на банкет</a>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="booking">
+    <div class="container">
+      <h2>Забронировать стол</h2>
+      <p class="lead">Оставьте заявку — менеджер перезвонит, чтобы подтвердить бронь.</p>
+      <DemoForm kind="table" id="booking-form" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Как нас найти</h2>
+      <p class="lead">{site.address}.<br />По дороге на Медеу, в Бутаковском ущелье. Есть парковка.</p>
+      <p>Часы работы: {site.hours}.</p>
+      <div class="actions">
+        <a href={site.phoneMainHref} class="btn btn--primary">Позвонить</a>
+        <a href={site.whatsappHref} class="btn btn--ghost">WhatsApp</a>
+        <a href={site.gis} class="btn btn--ghost">Маршрут в 2GIS</a>
+        <a href={site.yandex} class="btn btn--ghost">Яндекс Карты</a>
+      </div>
+    </div>
+  </section>
+</Base>

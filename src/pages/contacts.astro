@@ -1,0 +1,38 @@
+---
+// Контакты. Тексты — docs/content.md, раздел 4.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Контакты — Bellagio (концепт)" active="contacts" description="Адрес, телефоны и WhatsApp ресторана Bellagio у Медеу. Концепт-редизайн сайта.">
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <h1>Контакты</h1>
+        <dl class="info">
+          <dt>Телефон</dt><dd><a href={site.phoneMainHref}>{site.phoneMain}</a></dd>
+          <dt>Городской</dt><dd><a href={site.phoneCityHref}>{site.phoneCity}</a></dd>
+          <dt>WhatsApp</dt><dd><a href={site.whatsappHref}>{site.whatsapp}</a></dd>
+          <dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>Instagram</dt><dd><a href={site.instagramHref}>{site.instagram}</a></dd>
+        </dl>
+        <div class="actions">
+          <a href={site.phoneMainHref} class="btn btn--primary">Позвонить</a>
+          <a href={site.whatsappHref} class="btn btn--ghost">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <h2>Как добраться</h2>
+        <dl class="info">
+          <dt>Адрес</dt><dd>{site.address}. Природный парк Медеу, Бутаковское ущелье.</dd>
+          <dt>Часы работы</dt><dd>{site.hours}</dd>
+          <dt>Парковка</dt><dd>есть</dd>
+        </dl>
+        <div class="actions">
+          <a href={site.gis} class="btn btn--ghost">Открыть в 2GIS</a>
+          <a href={site.yandex} class="btn btn--ghost">Открыть в Яндекс Картах</a>
+        </div>
+        <p class="small">Встроенная карта появится в следующей версии (раздел 4).</p>
+      </div>
+    </div>
+  </section>
+</Base>
