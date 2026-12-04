@@ -6,6 +6,7 @@ import DemoForm from '../components/DemoForm.astro';
 import { site } from '../data/site';
 import { photo } from '../data/photos';
 import { halls } from '../data/halls';
+import { reviews } from '../data/reviews';
 
 const preview = [
   ['Буррата с томатами на подушке из рукколы с багетом и соусом песто', '15 000 ₸'],
@@ -115,10 +116,18 @@ const gallery = [
         <p class="lead">Оценки ресторана на картах — нажмите, чтобы прочитать отзывы.</p>
       </div>
       <div class="ratings">
-        <a class="rating" href={site.gisReviews}><b>4,9</b><span>в 2GIS, 303 отзыва</span></a>
+        <a class="rating" href={site.gisReviews}><b>4,9</b><span>в 2GIS, 304 отзыва</span></a>
         <a class="rating" href={site.yandexReviews}><b>5,0</b><span>в Яндекс Картах, 163 отзыва</span></a>
       </div>
-      <p class="small">Рейтинги на декабрь 2026. Цитаты гостей добавим после дословной сверки с 2GIS.</p>
+      <div class="quotes">
+        {reviews.map((r) => (
+          <figure class="quote">
+            <blockquote><p>«{r.text}»</p></blockquote>
+            <figcaption>{r.author}, {r.date}<br /><span>Оценка 5 из 5 в 2GIS</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="small">Отзывы — дословно из 2GIS, рейтинги на декабрь 2026. <a href={site.gisReviews}>Все отзывы в 2GIS</a>.</p>
     </div>
   </section>
 
@@ -147,7 +156,7 @@ const gallery = [
     <div class="container grid-2">
       <div>
       <h2>Как нас найти</h2>
-      <p class="lead">{site.address}.<br />По дороге на Медеу, в Бутаковском ущелье. Есть парковка.</p>
+      <p class="lead">{site.address}.<br />По дороге на Медеу, в Бутаковском ущелье. Есть парковка. Остановка «Музтау» — в минуте ходьбы.</p>
       <p>Часы работы: {site.hours}.</p>
       <div class="actions">
         <a href={site.phoneMainHref} class="btn btn--primary">Позвонить</a>
