@@ -15,7 +15,7 @@ const food = ['2014-01-IMG_0941.jpg', '2014-01-IMG_1055.jpg', '2014-01-IMG_1065.
     </div>
   </section>
   <div class="container">
-    <nav class="tabs" aria-label="Разделы меню">
+    <nav class="tabs" aria-label="Разделы меню" data-tabs>
       {menu.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
     </nav>
     <div class="food">
@@ -40,3 +40,25 @@ const food = ['2014-01-IMG_0941.jpg', '2014-01-IMG_1055.jpg', '2014-01-IMG_1065.
     </div>
   </div>
 </Base>
+
+<script>
+  // Подсвечиваем вкладку раздела, который сейчас на экране, и показываем её в ленте вкладок.
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  if (tabs) {
+    const links = new Map([...tabs.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    let current: HTMLAnchorElement | undefined;
+    const setActive = (id: string) => {
+      const a = links.get(id);
+      if (!a || a === current) return;
+      current?.removeAttribute('aria-current');
+      a.setAttribute('aria-current', 'true');
+      current = a;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tabs.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-150px 0px -60% 0px' });
+    links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>

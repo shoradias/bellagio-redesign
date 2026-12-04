@@ -42,7 +42,7 @@ const occasions = [
   <section class="section section--alt">
     <div class="container">
       <h2>Залы</h2>
-      <div class="halls">
+      <div class="halls" tabindex="0" role="region" aria-label="Залы">
         {halls.map((h) => (
           <article class="hall">
             <figure class="arch"><Image src={photo(h.photos[0])} alt={h.title} widths={[320, 560]} sizes="(max-width: 900px) 68vw, 260px" /></figure>

@@ -5,6 +5,8 @@ import '@fontsource/forum/cyrillic-400.css';
 import '@fontsource/forum/latin-400.css';
 import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
+// Шрифт заголовков подгружаем заранее, чтобы заголовок не мигал другим шрифтом.
+import forumCyrillic from '@fontsource/forum/files/forum-cyrillic-400-normal.woff2?url';
 import { site } from '../data/site';
 
 interface Props { title: string; description?: string; active?: string }
@@ -30,8 +32,12 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={forumCyrillic} as="font" type="font/woff2" crossorigin />
+    <!-- Цвет полосы браузера на телефоне — как у плашки «концепт» -->
+    <meta name="theme-color" content="#E3A13B" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
     <div class="concept-banner" role="note">
       <strong>Концепт-редизайн. Не официальный сайт {site.name}.</strong>
       <span> Учебный проект, данные — из открытых источников.</span>
@@ -57,7 +63,7 @@ const nav = [
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 

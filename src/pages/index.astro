@@ -86,7 +86,7 @@ const gallery = [
         <h2>Залы и террасы</h2>
         <p class="lead">Для ужина вдвоём, семейного обеда или большого праздника.</p>
       </div>
-      <div class="halls">
+      <div class="halls" tabindex="0" role="region" aria-label="Залы и террасы">
         {halls.map((h) => (
           <article class="hall">
             <figure class="arch"><Image src={photo(h.photos[0])} alt={h.title} widths={[320, 560]} sizes="(max-width: 900px) 68vw, 260px" /></figure>
@@ -101,8 +101,14 @@ const gallery = [
 
   <section class="section section--alt" id="gallery">
     <div class="container">
-      <h2>Атмосфера</h2>
-      <div class="strip">
+      <div class="row-head">
+        <h2>Атмосфера</h2>
+        <div class="strip-nav" data-strip-nav>
+          <button type="button" class="strip-btn" data-dir="-1" aria-label="Предыдущие фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" class="strip-btn" data-dir="1" aria-label="Следующие фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" role="region" aria-label="Фото ресторана, листаются вбок">
         {gallery.map((g) => <Image src={photo(g.file)} alt={g.alt} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 360px" />)}
       </div>
       <p class="small">Фото: bellagio.kz, галерея 2014 года.</p>
@@ -172,3 +178,21 @@ const gallery = [
     </div>
   </section>
 </Base>
+
+<script>
+  // Стрелки у ленты «Атмосфера» (на компьютере): листают на ширину ленты.
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-strip-nav] button');
+  if (strip) {
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth - 2;
+      btns[0].disabled = strip.scrollLeft <= 2;
+      btns[1].disabled = strip.scrollLeft >= max;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      strip.scrollBy({ left: Number(b.dataset.dir) * strip.clientWidth * 0.9, behavior: 'smooth' });
+    }));
+    strip.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

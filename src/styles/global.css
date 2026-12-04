@@ -12,7 +12,7 @@
   --stone-2: #E2E6DF;    /* камень потемнее — чередование блоков */
   --paper: #FBFBF9;      /* поля формы, панели */
   --text: #1B2422;
-  --muted: #5E6B67;
+  --muted: #56635F;       /* серый текст: контраст не ниже 4,5 и на светлом, и на сером фоне */
   --line: #C9D0C9;
   --on-ink: #E7ECE8;
   --on-ink-muted: #A9B8B4;
@@ -149,7 +149,7 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 .form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px; max-width: 780px; }
 .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
-.form input, .form select, .form textarea { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 12px; border: 1px solid #B5BFB8; border-radius: 6px; background: #fff; color: var(--text); width: 100%; }
+.form input, .form select, .form textarea { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 12px; border: 1px solid #848F89; border-radius: 6px; background: #fff; color: var(--text); width: 100%; }
 .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--candle); outline-offset: 0; border-color: var(--ink); }
 .demo-note { background: #FFF4DC; border-left: 4px solid var(--candle); padding: 12px 14px; border-radius: 4px; margin: 18px 0; font-size: .95rem; }
 .form__result { margin-top: 12px; font-weight: 600; }
@@ -164,7 +164,8 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 .tabs a { white-space: nowrap; padding: 7px 14px; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; background: var(--paper); font-size: .95rem; }
 .tabs a:hover { border-color: var(--ink); }
 .menu-layout { max-width: 820px; }
-.menu-section { scroll-margin-top: 140px; padding-top: 44px; }
+.menu-section { padding-top: 44px; }
+.menu-section[id] { scroll-margin-top: 120px; } /* [id] — чтобы перебить общее правило section[id] выше: шапка + вкладки */
 .menu-section h2 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); border-bottom: 1px solid var(--ink); padding-bottom: .25em; }
 .food { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
 .food img { aspect-ratio: 1; object-fit: cover; border-radius: 4px; width: 100%; }
@@ -188,6 +189,31 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
 .footer__name { font-family: var(--display); font-size: 1.8rem; color: var(--on-ink); margin-bottom: .4em; }
 .footer__note { border-top: 1px solid var(--ink-2); margin-top: 32px; padding-top: 20px; font-size: .85rem; }
+
+/* Ссылка «Перейти к содержимому»: видна только при переходе по клавише Tab */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--stone); padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; } /* фокус переходит на main только по ссылке-пропуску, рамка там не нужна */
+
+/* Заголовок блока со стрелками справа */
+.row-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.strip-nav { display: flex; gap: 8px; margin-bottom: .6em; }
+.strip-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; }
+.strip-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.strip-btn:hover:not(:disabled) { background: var(--ink); color: var(--stone); }
+.strip-btn:disabled { opacity: .3; cursor: default; }
+
+/* Меню: вкладка раздела, который сейчас на экране */
+.tabs a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--stone); }
+
+/* Одно движение на сайте: фото в арке первого экрана мягко «садится» на место, а рамка проявляется.
+   Только если человек не отключил анимацию в настройках. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__frame .arch img { animation: arch-settle 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero__frame { animation: frame-glow 1.2s .35s ease-out both; }
+}
+@keyframes arch-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes frame-glow { from { border-color: transparent; } }
 
 /* Нижняя панель — только на телефоне */
 .bottom-bar { display: none; }
@@ -214,6 +240,7 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
   .halls { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
   .hall { scroll-snap-align: start; }
   .strip { grid-auto-columns: 80%; }
+  .strip-nav { display: none; } /* на телефоне ленту листают пальцем */
   .food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body { padding-bottom: 64px; }
   .bottom-bar { display: grid; grid-template-columns: 1fr 1fr 1.25fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
