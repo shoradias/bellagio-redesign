@@ -4,10 +4,16 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
 <Base title="Контакты — Bellagio (концепт)" active="contacts" description="Адрес, телефоны и WhatsApp ресторана Bellagio у Медеу. Концепт-редизайн сайта.">
+  <section class="page-head">
+    <div class="container">
+      <h1>Контакты</h1>
+      <p class="lead">Позвоните или напишите в WhatsApp — так быстрее всего забронировать стол.</p>
+    </div>
+  </section>
   <section class="section">
     <div class="container grid-2">
       <div>
-        <h1>Контакты</h1>
+        <h2>Связаться</h2>
         <dl class="info">
           <dt>Телефон</dt><dd><a href={site.phoneMainHref}>{site.phoneMain}</a></dd>
           <dt>Городской</dt><dd><a href={site.phoneCityHref}>{site.phoneCity}</a></dd>

@@ -1,6 +1,9 @@
 ---
 // Общий макет: плашка «концепт», шапка, подвал, нижняя панель на телефоне.
 // Всё это пишется один раз и появляется на каждой странице.
+import '@fontsource/forum/cyrillic-400.css';
+import '@fontsource/forum/latin-400.css';
+import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -45,7 +48,7 @@ const nav = [
         <a href={site.phoneMainHref} class="header__phone">{site.phoneMain}</a>
         <a href="/#booking" class="btn btn--primary header__cta">Забронировать стол</a>
         <details class="burger">
-          <summary aria-label="Открыть меню">☰</summary>
+          <summary aria-label="Открыть меню">Меню</summary>
           <nav class="burger__panel" aria-label="Меню на телефоне">
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
             <a href={site.phoneMainHref}>{site.phoneMain}</a>
@@ -66,9 +69,9 @@ const nav = [
           <p>Часы работы: {site.hours}</p>
         </div>
         <div>
-          <p><a href={site.phoneMainHref}>{site.phoneMain}</a> · <a href={site.phoneCityHref}>{site.phoneCity}</a></p>
+          <p>Телефон <a href={site.phoneMainHref}>{site.phoneMain}</a><br />Городской <a href={site.phoneCityHref}>{site.phoneCity}</a></p>
           <p>WhatsApp <a href={site.whatsappHref}>{site.whatsapp}</a></p>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a> · Instagram <a href={site.instagramHref}>{site.instagram}</a></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br />Instagram <a href={site.instagramHref}>{site.instagram}</a></p>
         </div>
       </div>
       <div class="container footer__note">
@@ -81,8 +84,8 @@ const nav = [
     </footer>
 
     <nav class="bottom-bar" aria-label="Быстрые действия">
-      <a href={site.phoneMainHref}>📞 Позвонить</a>
-      <a href={site.whatsappHref}>💬 WhatsApp</a>
+      <a href={site.phoneMainHref}>Позвонить</a>
+      <a href={site.whatsappHref}>WhatsApp</a>
       <a href="/#booking" class="bottom-bar__main">Забронировать</a>
     </nav>
   </body>

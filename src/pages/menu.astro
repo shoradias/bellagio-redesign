@@ -1,31 +1,42 @@
 ---
 // Меню. Данные — docs/menu.md (через src/data/menu.ts).
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { photo } from '../data/photos';
 import { menu } from '../data/menu';
+const food = ['2014-01-IMG_0941.jpg', '2014-01-IMG_1055.jpg', '2014-01-IMG_1065.jpg', '2014-02-Tunafish-tartare.jpg'];
 ---
 <Base title="Меню — Bellagio (концепт)" active="menu" description="Меню ресторана Bellagio текстом и с ценами. Концепт-редизайн сайта.">
-  <section class="section">
+  <section class="page-head">
     <div class="container">
       <h1>Меню</h1>
       <p class="lead">Цены в тенге, по меню с официального сайта bellagio.kz (ноябрь 2026). Обслуживание 10%.</p>
       <p class="lead">Вся паста готовится вручную. Если у вас аллергия на какие-либо продукты, пожалуйста, сообщите официанту.</p>
-      <nav class="tabs" aria-label="Разделы меню">
-        {menu.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
-      </nav>
+    </div>
+  </section>
+  <div class="container">
+    <nav class="tabs" aria-label="Разделы меню">
+      {menu.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </nav>
+    <div class="food">
+      {food.map((f) => <Image src={photo(f)} alt="Блюдо ресторана Bellagio" widths={[300, 560]} sizes="(max-width: 900px) 45vw, 270px" />)}
+    </div>
+    <p class="small" style="margin-top: 8px;">Фото блюд: bellagio.kz, 2014 год. Подача могла измениться.</p>
+    <div class="menu-layout">
       {menu.map((s) => (
         <section class="menu-section" id={s.id}>
           <h2>{s.title}</h2>
           {s.note && <p class="small">{s.note}</p>}
           <ul class="dishes">
-            {s.dishes.map((d) => <li><span>{d.name}</span><span class="price">{d.price}</span></li>)}
+            {s.dishes.map((d) => <li><span>{d.name}</span><i class="dots" aria-hidden="true"></i><span class="price">{d.price}</span></li>)}
           </ul>
         </section>
       ))}
       <section class="menu-section">
         <h2>Бар и винная карта</h2>
-        <p>Пока доступны на официальном сайте: <a href="https://bellagio.kz/bar-menu/">Барное меню</a> · <a href="https://bellagio.kz/vine-card/">Винная карта</a></p>
+        <p>Пока доступны на официальном сайте: <a href="https://bellagio.kz/bar-menu/">барное меню</a> и <a href="https://bellagio.kz/vine-card/">винная карта</a>.</p>
       </section>
-      <div class="actions"><a href="/#booking" class="btn btn--primary">Забронировать стол</a></div>
+      <div class="actions" style="margin-bottom: 72px;"><a href="/#booking" class="btn btn--primary">Забронировать стол</a></div>
     </div>
-  </section>
+  </div>
 </Base>
