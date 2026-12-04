@@ -205,6 +205,9 @@ p { margin: 0 0 1em; }
   .bottom-bar a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 4px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--on-ink); }
   .bottom-bar a + a { border-left: 1px solid var(--ink-2); }
   .bottom-bar .bottom-bar__main { background: var(--candle); color: #2A1A00; border-left: 0; }
+  /* Значок «Powered by Netlify» вставляет хостинг, он стоит в самом низу и закрывал кнопку брони.
+     Не прячем его, а поднимаем над нашей панелью. */
+  #nl-badge-frame { bottom: calc(60px + env(safe-area-inset-bottom)) !important; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
