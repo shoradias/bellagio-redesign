@@ -11,3 +11,12 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# 5 дек 2026: сайт переехал на Cloudflare Pages (у Netlify кончались бесплатные кредиты).
+# Старая ссылка перекидывает на новую, чтобы ссылки из отчётов дней 3–4 работали.
+# Cloudflare этот файл не читает, поэтому петли не будет.
+[[redirects]]
+  from = "/*"
+  to = "https://bellagio-redesign.pages.dev/:splat"
+  status = 301
+  force = true

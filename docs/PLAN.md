@@ -10,8 +10,9 @@
 - Бизнес: ресторан Bellagio (Restaurant & Club Bellagio), ул. Керей-Жанибек хандар, 197 — выбран 1 дек
 - Старый сайт: https://bellagio.kz (разбор — `docs/problems.md`, кандидаты — `docs/candidates.md`)
 - Репозиторий GitHub: https://github.com/shoradias/bellagio-redesign (публичный)
-- Живая ссылка на новый сайт: https://bellagio-redesign.netlify.app (Netlify, проект `bellagio-redesign`, команда shoradias; обновляется сам после push в main)
-- Технологии и хостинг: Astro 7 (статичный сайт, фото сжимаются в WebP при сборке) + Netlify (бесплатно, сам собирает сайт после push в GitHub). Выбрано 2 дек. Запуск у себя: `npm run dev` → http://localhost:4321
+- Живая ссылка на новый сайт: **https://bellagio-redesign.pages.dev** (Cloudflare Pages, проект `bellagio-redesign`; обновляется сам после push в main; бесплатно: 500 сборок/мес, трафик без ограничений). Переехали 5 дек: у Netlify бесплатный тариф = 300 кредитов/мес, каждая выкладка 15, к 4 дек осталось 134 — не хватало до конца задания.
+- Старая ссылка https://bellagio-redesign.netlify.app перекидывает на новую (правило в `netlify.toml`); сборки на Netlify остановлены. Форма Telegram (раздел 5) — делать как функцию Cloudflare Pages (`functions/`), токен — в настройках Cloudflare.
+- Технологии и хостинг: Astro 7 (статичный сайт, фото сжимаются в WebP при сборке) + Netlify (2–4 дек) → Cloudflare Pages (с 5 дек). Настройки сборки Cloudflare: Astro, `npm run build`, папка `dist`, `NODE_VERSION=24`. noindex-заголовок — `public/_headers`. Запуск у себя: `npm run dev` → http://localhost:4321
 
 ---
 
