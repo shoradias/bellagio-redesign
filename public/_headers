@@ -1,0 +1,3 @@
+# Cloudflare Pages: запрет индексации на уровне сервера (дублирует meta noindex и robots.txt)
+/*
+  X-Robots-Tag: noindex, nofollow
