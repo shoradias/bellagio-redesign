@@ -16,5 +16,11 @@ export const site = {
   gisReviews: 'https://2gis.kz/almaty/firm/9429940000789712/tab/reviews',
   yandex: 'https://maps.yango.com/org/1219495486/',
   yandexReviews: 'https://maps.yango.com/org/1219495486/reviews/',
+  // Координаты — из карточки Bellagio в Яндекс Картах (oid 1219495486), 4 дек 2026. Источник — docs/SOURCES.md
+  lat: 43.188523,
+  lon: 77.000509,
+  // Карта OpenStreetMap: бесплатно, без ключа и без рекламы
+  mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=76.9905%2C43.1835%2C77.0105%2C43.1935&layer=mapnik&marker=43.188523%2C77.000509',
+  mapLink: 'https://www.openstreetmap.org/?mlat=43.188523&mlon=77.000509#map=16/43.18852/77.00051',
   sources: 'https://github.com/shoradias/bellagio-redesign/blob/main/docs/SOURCES.md',
 };

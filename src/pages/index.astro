@@ -144,7 +144,8 @@ const gallery = [
   </section>
 
   <section class="section">
-    <div class="container">
+    <div class="container grid-2">
+      <div>
       <h2>Как нас найти</h2>
       <p class="lead">{site.address}.<br />По дороге на Медеу, в Бутаковском ущелье. Есть парковка.</p>
       <p>Часы работы: {site.hours}.</p>
@@ -153,6 +154,11 @@ const gallery = [
         <a href={site.whatsappHref} class="btn btn--ghost">WhatsApp</a>
         <a href={site.gis} class="btn btn--ghost">Маршрут в 2GIS</a>
         <a href={site.yandex} class="btn btn--ghost">Яндекс Карты</a>
+      </div>
+      </div>
+      <div>
+        <iframe class="map" src={site.mapEmbed} title="Карта: ресторан Bellagio в Бутаковском ущелье" loading="lazy"></iframe>
+        <p class="small">Карта: © участники OpenStreetMap.</p>
       </div>
     </div>
   </section>

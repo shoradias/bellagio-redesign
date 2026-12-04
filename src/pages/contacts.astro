@@ -37,8 +37,11 @@ import { site } from '../data/site';
           <a href={site.gis} class="btn btn--ghost">Открыть в 2GIS</a>
           <a href={site.yandex} class="btn btn--ghost">Открыть в Яндекс Картах</a>
         </div>
-        <p class="small">Встроенная карта появится в следующей версии (раздел 4).</p>
       </div>
+    </div>
+    <div class="container" style="margin-top: 48px;">
+      <iframe class="map" src={site.mapEmbed} title="Карта: ресторан Bellagio в Бутаковском ущелье" loading="lazy"></iframe>
+      <p class="small">Карта: © участники OpenStreetMap. <a href={site.mapLink}>Открыть карту крупнее</a>.</p>
     </div>
   </section>
 </Base>
