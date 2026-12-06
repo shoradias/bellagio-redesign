@@ -153,6 +153,8 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--candle); outline-offset: 0; border-color: var(--ink); }
 .demo-note { background: #FFF4DC; border-left: 4px solid var(--candle); padding: 12px 14px; border-radius: 4px; margin: 18px 0; font-size: .95rem; }
 .form__result { margin-top: 12px; font-weight: 600; }
+.form__result[data-state="error"] { color: #A3271F; }
+.form button[disabled] { opacity: .7; cursor: progress; }
 
 /* Шапка внутренних страниц */
 .page-head { background: var(--ink); color: var(--on-ink); padding: 56px 0 48px; }

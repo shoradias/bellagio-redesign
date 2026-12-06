@@ -1,10 +1,14 @@
 ---
-// Форма заявки. Пока демо: отправка в Telegram подключается в разделе 5.
+// Форма заявки (демо): отправляет данные в функцию /api/lead (functions/api/lead.js),
+// а та пересылает заявку автору проекта в Telegram.
 import { site } from '../data/site';
 interface Props { kind: 'table' | 'banquet'; id: string }
 const { kind, id } = Astro.props;
 ---
-<form class="form" data-demo-form id={id}>
+<form class="form" data-demo-form data-kind={kind} id={id}>
+  <div class="form__trap" aria-hidden="true">
+    <label>Сайт<input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
   <div class="form__grid">
     <label>Имя<input name="name" required autocomplete="name" /></label>
     <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7" /></label>
@@ -24,21 +28,55 @@ const { kind, id } = Astro.props;
   </label>
   <p class="demo-note">
     <strong>Демо-форма.</strong> Это учебный концепт: заявка придёт автору проекта в Telegram, а не в ресторан.
-    Чтобы забронировать по-настоящему, позвоните <a href={site.phoneMainHref}>{site.phoneMain}</a>
+    Чтобы забронировать по-настоящему, позвоните <a href={site.phoneMainHref}>{site.phoneMain}</a>{" "}
     или напишите в <a href={site.whatsappHref}>WhatsApp</a>.
   </p>
   <button class="btn btn--primary" type="submit">Отправить заявку</button>
   <p class="form__result" role="status" hidden></p>
 </form>
 
+<style>
+  /* Ловушка для спам-ботов: поле убрано с экрана, человек его не видит. */
+  .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+
 <script>
-  // Пока отправка не подключена (раздел 5) — показываем честное сообщение.
   document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const out = form.querySelector<HTMLElement>('.form__result')!;
+    const out = form.querySelector<HTMLElement>('.form__result')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const show = (text: string, ok: boolean) => {
       out.hidden = false;
-      out.textContent = 'Демо: отправка заявок ещё не подключена. Для настоящей брони позвоните в ресторан.';
+      out.textContent = text;
+      out.dataset.state = ok ? 'ok' : 'error';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      data.kind = form.dataset.kind || 'table';
+
+      btn.disabled = true;
+      const label = btn.textContent;
+      btn.textContent = 'Отправляем…';
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.reset();
+          show('Заявка отправлена (демо). Она пришла автору концепта в Telegram, не в ресторан.', true);
+        } else {
+          show(body.error || 'Не получилось отправить заявку. Для брони позвоните в ресторан.', false);
+        }
+      } catch {
+        show('Нет связи с сервером. Проверьте интернет или позвоните в ресторан.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
     });
   });
 </script>
