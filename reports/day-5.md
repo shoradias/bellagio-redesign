@@ -15,9 +15,10 @@
 Токен бота не лежит ни в коде, ни на GitHub: он хранится в файле .env на моём компьютере (исключён из git) и в секретных настройках Cloudflare.
 Функция проверяет поля (имя, телефон не короче 10 цифр, дата, число гостей) и отсеивает простых спам-ботов скрытым полем-ловушкой.
 При ошибке форма пишет, что не так, например «Проверьте номер телефона…».
+Если в поле ввести HTML-код, он приходит как обычный текст и ничего не ломает (на скриншоте имя «Тест Claude <b>банкет</b>» — так и задумано для проверки).
 
 2. Доказательство (скрин, видео, ссылка):
-Скриншот заявки, пришедшей в Telegram: [вставить скриншот]
+Скриншот заявок, пришедших в Telegram (2 тестовые с компьютера + 1 с живого сайта): https://github.com/shoradias/bellagio-redesign/blob/main/docs/screenshots/new/d5-telegram-zayavki.webp
 Код функции: https://github.com/shoradias/bellagio-redesign/blob/main/functions/api/lead.js
 Коммиты: https://github.com/shoradias/bellagio-redesign/commit/b97bf0f и https://github.com/shoradias/bellagio-redesign/commit/9ac117e
 

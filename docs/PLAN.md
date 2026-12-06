@@ -101,7 +101,7 @@
   - Проверено локально 6 дек через `wrangler pages dev` (в `.claude/launch.json` конфиг `bellagio-pages`, порт 8788): бронь стола и банкет дошли (ответ ok), неверный телефон → понятная ошибка, ловушка → молча отброшено, 375 px без прокрутки вбок. Попутно: пробел между номером и «или» в пометке «Демо-форма»
   - [x] Секреты `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` (тип Secret, Production) в Cloudflare Pages → Settings → Variables and secrets. Подхватились только новой сборкой от push (коммит 9ac117e); после «Retry deployment» функция их не видела. Если форма снова ответит «не настроена», в ответе есть поле `missing` с именами недостающих переменных
 - [x] Проверка на живом сайте 6 дек: бронь стола с https://bellagio-redesign.pages.dev/#booking → «Заявка отправлена (демо)»
-  - [ ] Диас: скриншот пришедшей заявки из Telegram → в отчёт
+  - [x] Скриншот Диаса: все 3 тестовые заявки пришли → `docs/screenshots/new/d5-telegram-zayavki.webp`
 - [ ] Установить один полезный скилл или плагин и применить его
   - 2 дек: Диас поставил скиллы через `npx skills`; подключены к Claude (ярлыки в `~/.claude/skills/`) `frontend-design` и `ui-ux-pro-max` (лежат в `~/.agents/skills/`), `copywriting` уже был. Применить `frontend-design` + `ui-ux-pro-max` в разделе 4 и показать «до → после». YouTube-набор `yt-*` не ставили. `generate-image` платный (OpenRouter) — без согласия Ильяса не использовать
 - [x] Черновик отчёта: `reports/day-5.md` (п. 3, 4, 6, 7 — Диас)
