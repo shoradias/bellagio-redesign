@@ -16,8 +16,10 @@ const json = (status, body) =>
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function onRequestPost({ request, env }) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-    return json(500, { ok: false, error: 'Отправка не настроена на сервере.' });
+  // Называем только имена отсутствующих переменных (без значений) — чтобы было видно, что не так в настройках.
+  const missing = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'].filter((k) => !env[k]);
+  if (missing.length) {
+    return json(500, { ok: false, error: 'Отправка не настроена на сервере.', missing });
   }
 
   let data;
