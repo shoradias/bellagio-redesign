@@ -182,8 +182,18 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 
 /* Карта */
 .map { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 4px; background: var(--stone-2); }
-.container > .map { aspect-ratio: 16 / 7; }
-@media (max-width: 900px) { .container > .map { aspect-ratio: 4 / 3; } }
+.map-box--wide .map { aspect-ratio: 16 / 7; }
+@media (max-width: 900px) { .map-box--wide .map { aspect-ratio: 4 / 3; } }
+/* Подпись над картой: что за точка и какой адрес (тест 6 дек: «на карте только точка») */
+.map-box__label { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 16px; background: var(--ink); color: var(--on-ink); border-radius: 4px 4px 0 0; line-height: 1.4; }
+.map-box__label + .map { border-top: 0; border-radius: 0 0 4px 4px; }
+.pin { flex: none; color: var(--candle); margin-top: 2px; }
+/* Адрес на первом экране (тест 6 дек: адрес замечали не сразу) */
+.hero__address { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 8px; margin: 0 0 18px; color: var(--on-ink); text-decoration: none; font-size: 1.05rem; }
+.hero__address b { grid-column: 2; justify-self: start; color: var(--candle); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero__address:hover b { color: #F0B455; }
+.contacts-address { display: flex; gap: 10px; align-items: flex-start; font-size: 1.2rem; font-weight: 600; margin: 8px 0 16px; }
+.contacts-address .pin { margin-top: 4px; }
 
 /* Подвал */
 .footer { background: var(--ink); color: var(--on-ink-muted); padding: 56px 0 28px; }

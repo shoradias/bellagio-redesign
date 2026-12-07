@@ -57,6 +57,7 @@ const nav = [
           <summary aria-label="Открыть меню">Меню</summary>
           <nav class="burger__panel" aria-label="Меню на телефоне">
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/#find">Как добраться</a>
             <a href={site.phoneMainHref}>{site.phoneMain}</a>
           </nav>
         </details>

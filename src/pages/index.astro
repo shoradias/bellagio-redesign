@@ -32,6 +32,7 @@ const gallery = [
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
+        <a href="#find" class="hero__address"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>{site.addressShort}, у Медеу</span><b>Как добраться ↓</b></a>
         <h1>Ресторан в горах у Медеу</h1>
         <p>Итальянская, европейская и восточная кухня, терраса у горной реки и залы для праздников — в природном парке Медеу, вдали от городской суеты.</p>
         <div class="actions">
@@ -172,7 +173,10 @@ const gallery = [
       </div>
       </div>
       <div>
-        <iframe class="map" src={site.mapEmbed} title="Карта: ресторан Bellagio в Бутаковском ущелье" loading="lazy"></iframe>
+        <div class="map-box">
+          <p class="map-box__label"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span><b>Точка на карте — ресторан Bellagio</b><br />{site.addressShort}, Бутаковское ущелье</span></p>
+          <iframe class="map" src={site.mapEmbed} title="Карта: ресторан Bellagio, {site.addressShort}" loading="lazy"></iframe>
+        </div>
         <p class="small">Карта: © участники OpenStreetMap.</p>
       </div>
     </div>

@@ -10,6 +10,8 @@ export const site = {
   email: 'info@bellagio.kz',
   instagram: '@bellagio_almaty',
   instagramHref: 'https://www.instagram.com/bellagio_almaty/',
+  // Коротко — для первого экрана и подписи на карте
+  addressShort: 'ул. Керей-Жанибек хандар, 197',
   address: 'Алматы, ул. Керей-Жанибек хандар, 197 (бывшая ул. Горная), Медеуский район',
   hours: 'уточняйте по телефону',
   gis: 'https://2gis.kz/almaty/firm/9429940000789712',
