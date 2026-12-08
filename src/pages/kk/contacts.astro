@@ -1,0 +1,52 @@
+---
+// Контакты на казахском. Перевод — Claude, носителем языка не проверен. Русский оригинал — src/pages/contacts.astro.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Байланыс — Bellagio (концепт)" lang="kk" active="contacts" path="/contacts/" description="Медеу маңындағы Bellagio мейрамханасының мекенжайы, телефондары және WhatsApp. Сайттың концепт-редизайны.">
+  <section class="page-head">
+    <div class="container">
+      <h1>Байланыс</h1>
+      <p class="contacts-address"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>{site.addressKk}</span></p>
+      <p class="lead">Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз — үстелді брондаудың ең жылдам жолы осы.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Хабарласу</h2>
+        <dl class="info">
+          <dt>Телефон</dt><dd><a href={site.phoneMainHref}>{site.phoneMain}</a></dd>
+          <dt>Қалалық</dt><dd><a href={site.phoneCityHref}>{site.phoneCity}</a></dd>
+          <dt>WhatsApp</dt><dd><a href={site.whatsappHref}>{site.whatsapp}</a></dd>
+          <dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>Instagram</dt><dd><a href={site.instagramHref}>{site.instagram}</a></dd>
+        </dl>
+        <div class="actions">
+          <a href={site.phoneMainHref} class="btn btn--primary">Қоңырау шалу</a>
+          <a href={site.whatsappHref} class="btn btn--ghost">WhatsApp-қа жазу</a>
+        </div>
+      </div>
+      <div>
+        <h2>Қалай жетуге болады</h2>
+        <dl class="info">
+          <dt>Мекенжай</dt><dd>{site.addressKk}. Медеу табиғи паркі, Бутаков шатқалы.</dd>
+          <dt>Жұмыс уақыты</dt><dd>{site.hoursKk}</dd>
+          <dt>Тұрақ</dt><dd>бар</dd>
+          <dt>Қоғамдық көлік</dt><dd>«Музтау» аялдамасы, жаяу 1 минут</dd>
+        </dl>
+        <div class="actions">
+          <a href={site.gis} class="btn btn--ghost">2GIS-те ашу</a>
+          <a href={site.yandex} class="btn btn--ghost">Яндекс Карталарында ашу</a>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 48px;">
+      <div class="map-box map-box--wide">
+        <p class="map-box__label"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span><b>Картадағы нүкте — Bellagio мейрамханасы</b><br />{site.addressShortKk}, Бутаков шатқалы</span></p>
+        <iframe class="map" src={site.mapEmbed} title={`Карта: Bellagio мейрамханасы, ${site.addressShortKk}`} loading="lazy"></iframe>
+      </div>
+      <p class="small">Карта: © OpenStreetMap қатысушылары. <a href={site.mapLink}>Картаны үлкейтіп ашу</a>.</p>
+    </div>
+  </section>
+</Base>

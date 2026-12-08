@@ -1,0 +1,89 @@
+---
+// Банкеты на казахском. Перевод — Claude, носителем языка не проверен. Русский оригинал — src/pages/banquets.astro.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import DemoForm from '../../components/DemoForm.astro';
+import { photo } from '../../data/photos';
+import { halls } from '../../data/halls';
+
+const occasions = [
+  ['Үйлену тойлары', 'Үйлену той банкеті және неке тіркеу рәсімі.'],
+  ['Туған күндер', 'Ересектер мен балаларға арналған: аниматоры бар балалар бөлмесі.'],
+  ['Корпоративтер', 'Жабық іс-шаралар мен іскерлік кездесулер.'],
+  ['Фуршеттер', 'Таныстырылымдар мен кездесулерге арналған жеңіл формат.'],
+];
+---
+<Base title="Банкеттер мен мерекелер — Bellagio (концепт)" lang="kk" active="banquets" path="/banquets/" description="Медеу маңындағы Bellagio мейрамханасында үйлену той, туған күн, корпоратив. 120 қонаққа дейін. Сайттың концепт-редизайны.">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Bellagio мейрамханасындағы банкеттер мен мерекелер</h1>
+        <p>Үйлену той, мерейтой немесе корпоратив — аркалы терезелері бар залдарда, Медеу маңындағы тауларда. 120 қонаққа дейін.</p>
+        <div class="actions"><a href="#request" class="btn btn--candle">Өтінім қалдыру</a></div>
+      </div>
+      <div class="hero__frame">
+        <figure class="arch">
+          <Image src={photo('2014-02-03.jpg')} alt="Шамдар қойылған қабырға жанындағы банкет үстелі" widths={[480, 760, 1024]} sizes="(max-width: 900px) 100vw, 440px" loading="eager" fetchpriority="high" />
+        </figure>
+        <p class="hero__caption">VIP-терраса, банкет үстелі</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Мереке түрлері</h2>
+      <div class="occasions">
+        {occasions.map(([t, d]) => <div class="occasion"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Залдар</h2>
+      <div class="halls" tabindex="0" role="region" aria-label="Залдар">
+        {halls.map((h) => (
+          <article class="hall">
+            <figure class="arch"><Image src={photo(h.photos[0])} alt={h.titleKk} widths={[320, 560]} sizes="(max-width: 900px) 68vw, 260px" /></figure>
+            <h3>{h.titleKk}</h3><p>{h.textKk}</p>
+            {h.photos.length > 1 && (
+              <div class="hall__thumbs">
+                {h.photos.slice(1).map((p) => <Image src={photo(p)} alt={`${h.titleKk}, тағы бір фото`} widths={[200, 400]} sizes="90px" />)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="small" style="margin-top: 28px;">Банкет залдары 120 қонаққа дейін, VIP-залдар 20 қонаққа дейін сыйғызады. Қонақтар санына қарай орналасуды менеджер таңдап береді.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Мерекеге не қосуға болады</h2>
+        <ul class="list-check">
+          <li>Караоке: кәсіби жабдығы бар екі зал және беседка</li>
+          <li>Аниматоры бар балалар бөлмесі</li>
+          <li>Тапсырыс бойынша торттар мен десерттер</li>
+          <li>Сомелье және шарап картасы</li>
+          <li>Тұрақ және Wi-Fi</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bellagio сізге келеді</h2>
+        <p>Мерекені сіздің алаңыңызда ұйымдастырамыз: үйдегі салтанаттар, фуршеттер, банкеттер, мангал және барбекю. Ыдыс-аяқты, даяшылар мен аспаздарды өзіміз алып келеміз.</p>
+        <h3>Бағасы</h3>
+        <p>Орташа чек — бір қонаққа 20–25 мың ₸. Банкет бағасы мәзір мен қонақтар санына байланысты: менеджер оны сіздің өтініміңіз бойынша есептейді.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="request">
+    <div class="container">
+      <h2>Банкетке өтінім</h2>
+      <DemoForm kind="banquet" id="banquet-form" lang="kk" />
+    </div>
+  </section>
+</Base>

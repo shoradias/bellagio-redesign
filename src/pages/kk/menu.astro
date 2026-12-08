@@ -1,0 +1,66 @@
+---
+// Меню на казахском. Перевод — Claude, носителем языка не проверен. Русский оригинал — src/pages/menu.astro.
+// Данные — docs/menu.md (через src/data/menu.ts).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { photo } from '../../data/photos';
+import { menu } from '../../data/menu';
+const food = ['2014-01-IMG_0941.jpg', '2014-01-IMG_1055.jpg', '2014-01-IMG_1065.jpg', '2014-02-Tunafish-tartare.jpg'];
+---
+<Base title="Мәзір — Bellagio (концепт)" lang="kk" path="/menu/" active="menu" description="Bellagio мейрамханасының мәзірі: мәтін түрінде, бағаларымен. Сайттың концепт-редизайны.">
+  <section class="page-head">
+    <div class="container">
+      <h1>Мәзір</h1>
+      <p class="lead">Бағалар теңгемен, bellagio.kz ресми сайтындағы мәзір бойынша (2026 жылғы қараша). Қызмет көрсету 10%.</p>
+      <p class="lead">Тағам атаулары мейрамхана мәзіріндегідей, орыс тілінде берілген.</p>
+      <p class="lead">Барлық паста қолмен дайындалады. Егер қандай да бір өнімге аллергияңыз болса, даяшыға айтыңыз.</p>
+    </div>
+  </section>
+  <div class="container">
+    <nav class="tabs" aria-label="Мәзір бөлімдері" data-tabs>
+      {menu.map((s) => <a href={`#${s.id}`}>{s.titleKk}</a>)}
+    </nav>
+    <div class="food">
+      {food.map((f) => <Image src={photo(f)} alt="Bellagio мейрамханасының тағамы" widths={[300, 560]} sizes="(max-width: 900px) 45vw, 270px" />)}
+    </div>
+    <p class="small" style="margin-top: 8px;">Тағамдардың фотосы: bellagio.kz, 2014 жыл. Ұсыну тәсілі өзгерген болуы мүмкін.</p>
+    <div class="menu-layout">
+      {menu.map((s) => (
+        <section class="menu-section" id={s.id}>
+          <h2>{s.titleKk}</h2>
+          {(s.noteKk ?? s.note) && <p class="small">{s.noteKk ?? s.note}</p>}
+          <ul class="dishes">
+            {s.dishes.map((d) => <li><span>{d.name}</span><i class="dots" aria-hidden="true"></i><span class="price">{d.price}</span></li>)}
+          </ul>
+        </section>
+      ))}
+      <section class="menu-section">
+        <h2>Бар және шарап картасы</h2>
+        <p>Әзірге ресми сайтта қолжетімді: <a href="https://bellagio.kz/bar-menu/">бар мәзірі</a> және <a href="https://bellagio.kz/vine-card/">шарап картасы</a>.</p>
+      </section>
+      <div class="actions" style="margin-bottom: 72px;"><a href="/kk/#booking" class="btn btn--primary">Үстел брондау</a></div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Подсвечиваем вкладку раздела, который сейчас на экране, и показываем её в ленте вкладок.
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  if (tabs) {
+    const links = new Map([...tabs.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    let current: HTMLAnchorElement | undefined;
+    const setActive = (id: string) => {
+      const a = links.get(id);
+      if (!a || a === current) return;
+      current?.removeAttribute('aria-current');
+      a.setAttribute('aria-current', 'true');
+      current = a;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tabs.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-150px 0px -60% 0px' });
+    links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>

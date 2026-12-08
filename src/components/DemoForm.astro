@@ -2,36 +2,38 @@
 // Форма заявки (демо): отправляет данные в функцию /api/lead (functions/api/lead.js),
 // а та пересылает заявку автору проекта в Telegram.
 import { site } from '../data/site';
-interface Props { kind: 'table' | 'banquet'; id: string }
-const { kind, id } = Astro.props;
+import { ui, type Lang } from '../i18n';
+interface Props { kind: 'table' | 'banquet'; id: string; lang?: Lang }
+const { kind, id, lang = 'ru' } = Astro.props;
+const f = ui[lang].form;
 ---
-<form class="form" data-demo-form data-kind={kind} id={id}>
+<form class="form" data-demo-form data-kind={kind} data-lang={lang} id={id}
+  data-msg-sending={f.sending} data-msg-ok={f.ok} data-msg-fail={f.fail} data-msg-offline={f.offline}>
   <div class="form__trap" aria-hidden="true">
     <label>Сайт<input name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
   <div class="form__grid">
-    <label>Имя<input name="name" required autocomplete="name" /></label>
-    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7" /></label>
-    <label>Дата<input name="date" type="date" required /></label>
-    {kind === 'table' && <label>Время<input name="time" type="time" required /></label>}
-    <label>Количество гостей<input name="guests" type="number" min="1" max="200" required /></label>
+    <label>{f.name}<input name="name" required autocomplete="name" /></label>
+    <label>{f.phone}<input name="phone" type="tel" required autocomplete="tel" placeholder="+7" /></label>
+    <label>{f.date}<input name="date" type="date" required /></label>
+    {kind === 'table' && <label>{f.time}<input name="time" type="time" required /></label>}
+    <label>{f.guests}<input name="guests" type="number" min="1" max="200" required /></label>
     {kind === 'banquet' && (
-      <label>Повод
+      <label>{f.occasion}
         <select name="occasion">
-          <option>Свадьба</option><option>День рождения</option><option>Корпоратив</option><option>Другое</option>
+          {f.occasions.map((o) => <option>{o}</option>)}
         </select>
       </label>
     )}
   </div>
-  <label>Комментарий (необязательно)
-    <textarea name="comment" rows="3" placeholder={kind === 'table' ? 'Например: терраса, детский стул, день рождения' : 'Пожелания по меню, залу, времени'}></textarea>
+  <label>{f.comment}
+    <textarea name="comment" rows="3" placeholder={kind === 'table' ? f.commentTable : f.commentBanquet}></textarea>
   </label>
   <p class="demo-note">
-    <strong>Демо-форма.</strong> Это учебный концепт: заявка придёт автору проекта в Telegram, а не в ресторан.
-    Чтобы забронировать по-настоящему, позвоните <a href={site.phoneMainHref}>{site.phoneMain}</a>{" "}
-    или напишите в <a href={site.whatsappHref}>WhatsApp</a>.
+    <strong>{f.demoStrong}</strong> {f.demoText} <a href={site.phoneMainHref}>{site.phoneMain}</a>{" "}
+    {f.demoOr} <a href={site.whatsappHref}>WhatsApp</a>.
   </p>
-  <button class="btn btn--primary" type="submit">Отправить заявку</button>
+  <button class="btn btn--primary" type="submit">{f.submit}</button>
   <p class="form__result" role="status" hidden></p>
 </form>
 
@@ -54,10 +56,12 @@ const { kind, id } = Astro.props;
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
       data.kind = form.dataset.kind || 'table';
+      data.lang = form.dataset.lang || 'ru';
+      const msg = form.dataset;
 
       btn.disabled = true;
       const label = btn.textContent;
-      btn.textContent = 'Отправляем…';
+      btn.textContent = msg.msgSending!;
       try {
         const res = await fetch('/api/lead', {
           method: 'POST',
@@ -67,12 +71,12 @@ const { kind, id } = Astro.props;
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
           form.reset();
-          show('Заявка отправлена (демо). Она пришла автору концепта в Telegram, не в ресторан.', true);
+          show(msg.msgOk!, true);
         } else {
-          show(body.error || 'Не получилось отправить заявку. Для брони позвоните в ресторан.', false);
+          show(body.error || msg.msgFail!, false);
         }
       } catch {
-        show('Нет связи с сервером. Проверьте интернет или позвоните в ресторан.', false);
+        show(msg.msgOffline!, false);
       } finally {
         btn.disabled = false;
         btn.textContent = label;

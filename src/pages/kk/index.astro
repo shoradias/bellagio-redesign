@@ -1,0 +1,203 @@
+---
+// Главная на казахском. Перевод — Claude, носителем языка не проверен. Русский оригинал — src/pages/index.astro.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import DemoForm from '../../components/DemoForm.astro';
+import { site } from '../../data/site';
+import { photo } from '../../data/photos';
+import { halls } from '../../data/halls';
+import { reviews } from '../../data/reviews';
+
+// Названия блюд — как в меню ресторана (по-русски), цены без изменений.
+const preview = [
+  ['Буррата с томатами на подушке из рукколы с багетом и соусом песто', '15 000 ₸'],
+  ['Стейк лосося с соусом ромеско и пак-чой', '16 000 ₸'],
+  ['Паста с камчатским крабом и соусом песто с пармезаном', '12 000 ₸'],
+  ['Антрекот из ягнёнка (шашлык)', '11 000 ₸'],
+  ['Лагман (гуйру, суйру, цомян)', '7 000 ₸'],
+  ['Наполеон', '6 000 ₸'],
+];
+// Подписи — по тому, что видно на фото.
+const gallery = [
+  { file: '2014-02-3a.jpg', alt: 'Кешкі көпірдегі шамдар қойылған үстел' },
+  { file: '2014-02-0013.jpg', alt: 'Күмбез астындағы аркалы терезелері бар негізгі зал' },
+  { file: '2014-02-0002.jpg', alt: 'Гирляндалы терезелер жанындағы дивандары бар лаунж' },
+  { file: '2014-02-00000009.jpg', alt: 'Күзгі көпір мен шамшырақтар' },
+  { file: '2014-02-0003.jpg', alt: 'Бар стойкасы' },
+  { file: '2014-02-0007.jpg', alt: 'Жастықтары бар дивандар мен ағаш үстел' },
+  { file: '2014-02-0071.jpg', alt: 'Қабырғасы суретпен безендірілген зал' },
+  { file: '2014-01-IMG_1055.jpg', alt: 'Мейрамхананың ыстық тағамы' },
+];
+---
+<Base title="Bellagio — Медеу маңындағы таудағы мейрамхана, Алматы (концепт)" description="Итальян, еуропа және шығыс асханасы, тау өзенінің жағасындағы терраса және мерекелерге арналған залдар — Медеу табиғи паркінде. Сайттың концепт-редизайны." lang="kk" path="/" active="home">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <a href="#find" class="hero__address"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>{site.addressShortKk}, Медеу маңында</span><b>Қалай жетуге болады ↓</b></a>
+        <h1>Медеу маңындағы таудағы мейрамхана</h1>
+        <p>Итальян, еуропа және шығыс асханасы, тау өзенінің жағасындағы терраса және мерекелерге арналған залдар — қала күйбеңінен алыста, Медеу табиғи паркінде.</p>
+        <div class="actions">
+          <a href="#booking" class="btn btn--candle">Үстел брондау</a>
+          <a href="/kk/menu/" class="btn btn--outline-light">Мәзірді қарау</a>
+        </div>
+      </div>
+      <div class="hero__frame">
+        <figure class="arch">
+          <Image src={photo('2014-02-04.jpg')} alt="Кешкі VIP-терраса: аркалы терезелер, люстра және дастарқан жайылған үстел" widths={[480, 760, 1024]} sizes="(max-width: 900px) 100vw, 440px" loading="eager" fetchpriority="high" />
+        </figure>
+        <p class="hero__caption">Кешкі VIP-терраса</p>
+      </div>
+    </div>
+    <div class="container facts">
+      <div class="fact"><div class="fact__big">2003 жылдан бері</div><div class="fact__small">Медеу маңындағы Бутаков шатқалында</div></div>
+      <div class="fact"><div class="fact__big">3 асхана</div><div class="fact__small">итальян, еуропа, шығыс</div></div>
+      <div class="fact"><div class="fact__big">120 қонаққа дейін</div><div class="fact__small">банкет залдарында, VIP-залдарда 20 қонаққа дейін</div></div>
+      <div class="fact"><div class="fact__big">20–25 мың ₸</div><div class="fact__small">бір қонаққа шаққандағы орташа чек</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container grid-2">
+      <div>
+        <h2>Bellagio — 2003 жылдан бері</h2>
+        <p class="lead">Мейрамхана Медеу табиғи паркінің аумағында, Бутаков шатқалында орналасқан. Таудың ауасы, өзеннің сылдыры, ағаштар арасындағы терраса — мұнда қаладан алысқа кетпей-ақ демалу үшін келеді.</p>
+        <p class="lead">Асханада — қолдан жасалған итальян пастасы, стейктер, балық және шығыс тағамдары: лағман, манты, көмірге пісірілген шашлық. Сомелье кешкі асқа шарап таңдауға көмектеседі.</p>
+        <p class="small">Bellagio интерьерін Алматы сәулетшілер одағы атап өткен — «Қоғамдық ғимараттар интерьері» номинациясында «2003 жылдың үздік интерьері» жүлдесі.</p>
+      </div>
+      <Image src={photo('2014-02-bellagio_4.jpg')} alt="Жазда ағаштар арасындағы мейрамхана кіреберісі" widths={[560, 800]} sizes="(max-width: 900px) 100vw, 540px" style="border-radius: 4px; width: 100%; aspect-ratio: 4/3; object-fit: cover;" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="head">
+        <h2>Мәзірден</h2>
+        <p class="lead">Толық мәзір — мәтін түрінде және бағаларымен, сканерленген беттер мен PDF-сіз.</p>
+      </div>
+      <ul class="dishes dishes--cols" lang="ru">
+        {preview.map(([name, price]) => <li><span>{name}</span><i class="dots" aria-hidden="true"></i><span class="price">{price}</span></li>)}
+      </ul>
+      <p class="small" style="margin-top: 16px;">Тағам атаулары мейрамхана мәзіріндегідей, орыс тілінде берілген. Бағалар ресми сайттағы мәзір бойынша, 2026 жылғы қараша. Қызмет көрсету — 10%.</p>
+      <a href="/kk/menu/" class="btn btn--ghost">Толық мәзірді ашу</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>Залдар мен террасалар</h2>
+        <p class="lead">Екеуара кешкі асқа, отбасылық түскі асқа немесе үлкен мерекеге.</p>
+      </div>
+      <div class="halls" tabindex="0" role="region" aria-label="Залдар мен террасалар">
+        {halls.map((h) => (
+          <article class="hall">
+            <figure class="arch"><Image src={photo(h.photos[0])} alt={h.titleKk} widths={[320, 560]} sizes="(max-width: 900px) 68vw, 260px" /></figure>
+            <h3>{h.titleKk}</h3><p>{h.textKk}</p>
+          </article>
+        ))}
+      </div>
+      <p class="small" style="margin-top: 28px;">VIP-залдар — 20 қонаққа дейін, банкеттер — 120 қонаққа дейін. Нақты залдың сыйымдылығын менеджерден нақтылаңыз.</p>
+      <a href="/kk/banquets/" class="btn btn--ghost">Банкеттер туралы толығырақ</a>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="gallery">
+    <div class="container">
+      <div class="row-head">
+        <h2>Атмосфера</h2>
+        <div class="strip-nav" data-strip-nav>
+          <button type="button" class="strip-btn" data-dir="-1" aria-label="Алдыңғы фотолар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" class="strip-btn" data-dir="1" aria-label="Келесі фотолар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" role="region" aria-label="Мейрамхана фотолары, көлденеңінен айналдырылады">
+        {gallery.map((g) => <Image src={photo(g.file)} alt={g.alt} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 360px" />)}
+      </div>
+      <p class="small">Фото: bellagio.kz, 2014 жылғы галерея.</p>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="reviews">
+    <div class="container">
+      <div class="head">
+        <h2>Қонақтар не дейді</h2>
+        <p class="lead">Мейрамхананың карталардағы бағалары — пікірлерді оқу үшін басыңыз.</p>
+      </div>
+      <div class="ratings">
+        <a class="rating" href={site.gisReviews}><b>4,9</b><span>2GIS-те, 304 пікір</span></a>
+        <a class="rating" href={site.yandexReviews}><b>5,0</b><span>Яндекс Карталарында, 163 пікір</span></a>
+      </div>
+      <div class="quotes">
+        {reviews.map((r) => (
+          <figure class="quote">
+            <blockquote lang="ru"><p>«{r.text}»</p></blockquote>
+            <figcaption>{r.author}, {r.dateKk}<br /><span>2GIS-тегі бағасы: 5-тен 5</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="small">Пікірлер 2GIS-тен түпнұсқа тілінде, сөзбе-сөз келтірілген; рейтингтер 2026 жылғы желтоқсандағы жағдай бойынша. <a href={site.gisReviews}>2GIS-тегі барлық пікірлер</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: center;">
+      <figure class="arch arch--feature"><Image src={photo('2014-02-02.jpg')} alt="Шамдар қойылған қабырға жанындағы банкет үстелі" widths={[400, 720]} sizes="(max-width: 900px) 90vw, 360px" /></figure>
+      <div>
+        <h2>Тау етегіндегі мереке</h2>
+        <p class="lead">Үйлену тойы және неке қию рәсімі, туған күндер, корпоративтер мен жабық кештер. Банкет залдары — 120 қонаққа дейін, VIP-залдар — 20 қонаққа дейін. Караоке, аниматоры бар балалар бөлмесі, тапсырыс бойынша торт.</p>
+        <div class="actions"><a href="/kk/banquets/#request" class="btn btn--primary">Банкетке өтінім қалдыру</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="booking">
+    <div class="container">
+      <div class="head">
+        <h2>Үстел брондау</h2>
+        <p class="lead">Өтінім қалдырыңыз — менеджер брондауды растау үшін өзі қоңырау шалады.</p>
+      </div>
+      <DemoForm kind="table" id="booking-form" lang="kk" />
+    </div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="container grid-2">
+      <div>
+      <h2>Бізді қалай табуға болады</h2>
+      <p class="lead">{site.addressKk}.<br />Медеуге баратын жолда, Бутаков шатқалында. Көлік тұрағы бар. «Музтау» аялдамасы — жаяу бір минуттық жерде.</p>
+      <p>Жұмыс уақыты: {site.hoursKk}.</p>
+      <div class="actions">
+        <a href={site.phoneMainHref} class="btn btn--primary">Қоңырау шалу</a>
+        <a href={site.whatsappHref} class="btn btn--ghost">WhatsApp</a>
+        <a href={site.gis} class="btn btn--ghost">2GIS-тегі бағыт</a>
+        <a href={site.yandex} class="btn btn--ghost">Яндекс Карталары</a>
+      </div>
+      </div>
+      <div>
+        <div class="map-box">
+          <p class="map-box__label"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span><b>Картадағы белгі — Bellagio мейрамханасы</b><br />{site.addressShortKk}, Бутаков шатқалы</span></p>
+          <iframe class="map" src={site.mapEmbed} title={`Карта: Bellagio мейрамханасы, ${site.addressShortKk}`} loading="lazy"></iframe>
+        </div>
+        <p class="small">Карта: © OpenStreetMap қатысушылары.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Стрелки у ленты «Атмосфера» (на компьютере): листают на ширину ленты.
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-strip-nav] button');
+  if (strip) {
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth - 2;
+      btns[0].disabled = strip.scrollLeft <= 2;
+      btns[1].disabled = strip.scrollLeft >= max;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      strip.scrollBy({ left: Number(b.dataset.dir) * strip.clientWidth * 0.9, behavior: 'smooth' });
+    }));
+    strip.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

@@ -61,6 +61,15 @@ section[id] { scroll-margin-top: 68px; } /* якорь не прячется п�
 .nav__link.is-active { border-color: var(--candle); }
 .header__phone { text-decoration: none; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .burger { display: none; margin-left: auto; }
+/* Переключатель языка RU / ҚАЗ — виден и на компьютере, и на телефоне */
+.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9rem; letter-spacing: .04em; }
+.lang-switch:hover { border-color: var(--candle); }
+/* Средняя ширина (901–1180 px): шапке тесно — сближаем пункты, чтобы кнопка не ломалась на две строки */
+.header__cta { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .header__inner { gap: 18px; }
+  .nav { gap: 18px; }
+}
 .burger summary { list-style: none; cursor: pointer; padding: 10px 4px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .burger summary::-webkit-details-marker { display: none; }
 .burger summary::after { content: ''; width: 22px; height: 14px; background: linear-gradient(currentColor 0 0) top/100% 2px no-repeat, linear-gradient(currentColor 0 0) center/100% 2px no-repeat, linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat; }
@@ -232,6 +241,8 @@ main:focus { outline: none; } /* фокус переходит на main тол�
 
 @media (max-width: 900px) {
   .nav, .header__phone, .header__cta { display: none; }
+  .lang-switch { margin-left: auto; }
+  .burger { margin-left: 0; }
   .burger { display: block; }
   .hero { padding-top: 24px; }
   .hero__grid { grid-template-columns: 1fr; gap: 28px; }

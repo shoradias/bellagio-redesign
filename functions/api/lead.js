@@ -13,6 +13,22 @@ const json = (status, body) =>
   });
 
 // Telegram с parse_mode HTML: экранируем всё, что ввёл посетитель.
+// Ответы посетителю — на языке страницы, с которой пришла заявка (ru или kk).
+const MSG = {
+  ru: {
+    unreadable: 'Не удалось прочитать заявку.',
+    required: 'Заполните имя, телефон, дату и число гостей.',
+    phone: 'Проверьте номер телефона: нужно не меньше 10 цифр, например +7 701 123 45 67.',
+    send: 'Не получилось отправить заявку. Попробуйте позвонить.',
+  },
+  kk: {
+    unreadable: 'Өтінімді оқу мүмкін болмады.',
+    required: 'Атыңызды, телефонды, күнді және қонақтар санын толтырыңыз.',
+    phone: 'Телефон нөмірін тексеріңіз: кемінде 10 цифр болуы керек, мысалы +7 701 123 45 67.',
+    send: 'Өтінімді жіберу мүмкін болмады. Қоңырау шалып көріңіз.',
+  },
+};
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function onRequestPost({ request, env }) {
@@ -26,7 +42,7 @@ export async function onRequestPost({ request, env }) {
   try {
     data = await request.json();
   } catch {
-    return json(400, { ok: false, error: 'Не удалось прочитать заявку.' });
+    return json(400, { ok: false, error: MSG.ru.unreadable });
   }
 
   // Ловушка для спам-ботов: скрытое поле, человек его не видит и не заполняет.
@@ -37,17 +53,19 @@ export async function onRequestPost({ request, env }) {
     f[key] = String(data[key] ?? '').trim().slice(0, max);
   }
   const kind = data.kind === 'banquet' ? 'banquet' : 'table';
+  const lang = data.lang === 'kk' ? 'kk' : 'ru';
+  const m = MSG[lang];
 
   const digits = f.phone.replace(/\D/g, '');
   if (!f.name || !f.phone || !f.date || !f.guests) {
-    return json(400, { ok: false, error: 'Заполните имя, телефон, дату и число гостей.' });
+    return json(400, { ok: false, error: m.required });
   }
   if (digits.length < 10 || digits.length > 15) {
-    return json(400, { ok: false, error: 'Проверьте номер телефона: нужно не меньше 10 цифр, например +7 701 123 45 67.' });
+    return json(400, { ok: false, error: m.phone });
   }
 
   const lines = [
-    `<b>${kind === 'banquet' ? '🎉 Заявка на банкет' : '🍽 Бронь стола'}</b> (демо, концепт Bellagio)`,
+    `<b>${kind === 'banquet' ? '🎉 Заявка на банкет' : '🍽 Бронь стола'}</b> (демо, концепт Bellagio)${lang === 'kk' ? ' · с казахской версии' : ''}`,
     '',
     `Имя: ${esc(f.name)}`,
     `Телефон: ${esc(f.phone)}`,
@@ -64,7 +82,7 @@ export async function onRequestPost({ request, env }) {
   }).catch(() => null);
 
   if (!tg || !tg.ok) {
-    return json(502, { ok: false, error: 'Не получилось отправить заявку. Попробуйте позвонить.' });
+    return json(502, { ok: false, error: m.send });
   }
   return json(200, { ok: true });
 }

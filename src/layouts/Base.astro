@@ -2,62 +2,71 @@
 // Общий макет: плашка «концепт», шапка, подвал, нижняя панель на телефоне.
 // Всё это пишется один раз и появляется на каждой странице.
 import '@fontsource/forum/cyrillic-400.css';
+// Казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і) лежат в отдельном наборе шрифта — cyrillic-ext.
+import '@fontsource/forum/cyrillic-ext-400.css';
 import '@fontsource/forum/latin-400.css';
 import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
 // Шрифт заголовков подгружаем заранее, чтобы заголовок не мигал другим шрифтом.
 import forumCyrillic from '@fontsource/forum/files/forum-cyrillic-400-normal.woff2?url';
 import { site } from '../data/site';
+import { ui, link, type Lang } from '../i18n';
 
-interface Props { title: string; description?: string; active?: string }
-const {
-  title,
-  description = 'Итальянская, европейская и восточная кухня, терраса у реки, банкеты до 120 гостей. Концепт-редизайн сайта.',
-  active = '',
-} = Astro.props;
+// lang — язык страницы; path — адрес страницы без языка ('/', '/menu/' …), нужен для переключателя.
+interface Props { title: string; description?: string; active?: string; lang?: Lang; path?: string }
+const { title, description, active = '', lang = 'ru', path = '/' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ru' ? 'kk' : 'ru';
+const switchHref = link(other, path);
 const nav = [
-  { href: '/', label: 'Главная', key: 'home' },
-  { href: '/menu/', label: 'Меню', key: 'menu' },
-  { href: '/banquets/', label: 'Банкеты', key: 'banquets' },
-  { href: '/contacts/', label: 'Контакты', key: 'contacts' },
+  { href: link(lang, '/'), label: t.nav.home, key: 'home' },
+  { href: link(lang, '/menu/'), label: t.nav.menu, key: 'menu' },
+  { href: link(lang, '/banquets/'), label: t.nav.banquets, key: 'banquets' },
+  { href: link(lang, '/contacts/'), label: t.nav.contacts, key: 'contacts' },
 ];
+const home = link(lang, '/');
+const address = lang === 'kk' ? site.addressKk : site.address;
+const hours = lang === 'kk' ? site.hoursKk : site.hours;
 ---
 <!doctype html>
-<html lang="ru">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Концепт: закрыт от поисковиков -->
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? t.defaultDescription} />
+    <link rel="alternate" hreflang={other} href={switchHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={forumCyrillic} as="font" type="font/woff2" crossorigin />
     <!-- Цвет полосы браузера на телефоне — как у плашки «концепт» -->
     <meta name="theme-color" content="#E3A13B" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <div class="concept-banner" role="note">
-      <strong>Концепт-редизайн. Не официальный сайт {site.name}.</strong>
-      <span> Учебный проект, данные — из открытых источников.</span>
+      <strong>{t.banner(site.name)}</strong>
+      <span>{t.bannerRest}</span>
     </div>
 
     <header class="header">
       <div class="container header__inner">
-        <a href="/" class="logo">Bellagio</a>
-        <nav class="nav" aria-label="Главное меню">
+        <a href={home} class="logo">Bellagio</a>
+        <nav class="nav" aria-label={t.navLabel}>
           {nav.map((n) => (
             <a href={n.href} class:list={['nav__link', { 'is-active': active === n.key }]}>{n.label}</a>
           ))}
         </nav>
         <a href={site.phoneMainHref} class="header__phone">{site.phoneMain}</a>
-        <a href="/#booking" class="btn btn--primary header__cta">Забронировать стол</a>
+        <a href={`${home}#booking`} class="btn btn--primary header__cta">{t.bookTable}</a>
+        <a href={switchHref} class="lang-switch" hreflang={other} lang={other} aria-label={t.switchLabel} title={t.switchTo}>{t.switchShort}</a>
         <details class="burger">
-          <summary aria-label="Открыть меню">Меню</summary>
-          <nav class="burger__panel" aria-label="Меню на телефоне">
+          <summary aria-label={t.burgerOpen}>{t.burger}</summary>
+          <nav class="burger__panel" aria-label={t.navMobileLabel}>
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-            <a href="/#find">Как добраться</a>
+            <a href={`${home}#find`}>{t.howToGet}</a>
+            <a href={switchHref} hreflang={other} lang={other}>{t.switchTo}</a>
             <a href={site.phoneMainHref}>{site.phoneMain}</a>
           </nav>
         </details>
@@ -72,28 +81,27 @@ const nav = [
       <div class="container footer__grid">
         <div>
           <p class="footer__name">{site.name}</p>
-          <p>{site.address}, природный парк Медеу</p>
-          <p>Часы работы: {site.hours}</p>
+          <p>{address}, {t.footerPark}</p>
+          <p>{t.hours}: {hours}</p>
         </div>
         <div>
-          <p>Телефон <a href={site.phoneMainHref}>{site.phoneMain}</a><br />Городской <a href={site.phoneCityHref}>{site.phoneCity}</a></p>
+          <p>{t.phone} <a href={site.phoneMainHref}>{site.phoneMain}</a><br />{t.phoneCity} <a href={site.phoneCityHref}>{site.phoneCity}</a></p>
           <p>WhatsApp <a href={site.whatsappHref}>{site.whatsapp}</a></p>
           <p><a href={`mailto:${site.email}`}>{site.email}</a><br />Instagram <a href={site.instagramHref}>{site.instagram}</a></p>
         </div>
       </div>
       <div class="container footer__note">
         <p>
-          <strong>Концепт-редизайн. Не официальный сайт {site.name}.</strong>
-          Сделан в учебных целях. Цены, меню и фото взяты с bellagio.kz и из открытых источников по состоянию на декабрь 2026 г.
-          Актуальную информацию уточняйте в ресторане. <a href={site.sources}>Список источников</a>.
+          <strong>{t.banner(site.name)}</strong>
+          {t.footerNote} <a href={site.sources}>{t.sources}</a>.
         </p>
       </div>
     </footer>
 
-    <nav class="bottom-bar" aria-label="Быстрые действия">
-      <a href={site.phoneMainHref}>Позвонить</a>
+    <nav class="bottom-bar" aria-label={t.quick}>
+      <a href={site.phoneMainHref}>{t.call}</a>
       <a href={site.whatsappHref}>WhatsApp</a>
-      <a href="/#booking" class="bottom-bar__main">Забронировать</a>
+      <a href={`${home}#booking`} class="bottom-bar__main">{t.book}</a>
     </nav>
   </body>
 </html>
